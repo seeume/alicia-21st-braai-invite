@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Braai Invite for Alicia's 21st 🔥</title>
+  <style>
+    :root {
+      --bg-start: #ffd6b8;
+      --bg-end: #f69d94;
+      --card-bg: #ffffff;
+      --soft-pink: #fff3f1;
+      --border-pink: #f4d8d4;
+      --accent: #d62839;
+      --text: #2b2124;
+      --muted: #6e5a5f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .confetti span {
+      position: fixed;
+      font-size: 22px;
+      opacity: 0.85;
+      pointer-events: none;
+      animation: floaty 7s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(85, 25, 25, 0.16);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .top-emojis { font-size: 46px; margin-bottom: 8px; }
+    h1 { margin: 0 0 6px; font-size: 30px; color: var(--accent); line-height: 1.2; }
+    .subtitle { margin: 0 0 20px; color: var(--muted); font-size: 14px; min-height: 20px; }
+
+    .gate-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      min-height: 82px;
+      margin-bottom: 8px;
+    }
+
+    .btn-yes {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      box-shadow: 0 10px 24px rgba(214, 40, 57, 0.28);
+    }
+
+    .btn-no {
+      padding: 13px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border-pink);
+      background: var(--soft-pink);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .details-box {
+      background: var(--soft-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .link-box {
+      background: #fff;
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-pink);
+      background: var(--soft-pink);
+      color: var(--accent);
+    }
+
+    .date-step {
+      display: none;
+      background: var(--soft-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .date-step.open { display: block; }
+
+    .picker-row { display: flex; gap: 8px; }
+    input[type="date"] {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #e6c4c0;
+      background: #fff;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .btn-confirm {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-confirm:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .tease-msg {
+      margin: 10px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    .hint-line {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .snap-btn {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .final-box {
+      padding: 16px 6px;
+    }
+    .final-box h2 {
+      margin: 8px 0 10px;
+      font-size: 30px;
+      color: var(--accent);
+    }
+    .final-box p {
+      margin: 0 0 20px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer-emojis {
+      margin-top: 18px;
+      font-size: 16px;
+      letter-spacing: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti" aria-hidden="true">
+    <span style="top:8%;left:12%">🎉</span>
+    <span style="top:14%;right:15%;animation-delay:1s">💖</span>
+    <span style="top:42%;left:7%;animation-delay:2s">🔥</span>
+    <span style="top:68%;right:9%;animation-delay:1.5s">🥂</span>
+    <span style="bottom:10%;left:18%;animation-delay:0.8s">🥩</span>
+  </div>
+
+  <main class="card">
+    <section class="screen active" id="ask-screen">
+      <div class="top-emojis">🥺👉👈</div>
+      <h1>Would you go on a date with me?</h1>
+      <p class="subtitle" id="ask-tease">No skipping this part.</p>
+
+      <div class="gate-actions">
+        <button type="button" class="btn-yes" id="yes-btn">Yes 💖</button>
+        <button type="button" class="btn-no" id="no-btn">No</button>
+      </div>
+    </section>
+
+    <section class="screen" id="invite-screen">
+      <div class="top-emojis">🎉🥳</div>
+      <h1 id="card-title">Locked in!</h1>
+      <p class="subtitle" id="card-subtitle">Screenshot this and send it to me.</p>
+
+      <div class="details-box">
+        <div>📅 <strong>Date:</strong> <span id="display-date">Thursday, 24 December</span></div>
+        <div>🛍️ <strong>Pickup:</strong> The Mall (Around 2:00 PM)</div>
+        <div>🕔 <strong>Braai starts:</strong> 5:00 PM</div>
+        <div>🔥 <strong>Venue:</strong> Alicia's place, Stellenbosch (21st Birthday Braai)</div>
+      </div>
+
+      <div class="link-box">
+        🔗 Invite link: <span id="invite-url">Loading website link…</span>
+      </div>
+
+      <button type="button" class="btn-primary" id="open-date-btn">Choose / Confirm Date</button>
+      <button type="button" class="btn-secondary" id="copy-btn">Copy Invite Link</button>
+
+      <div class="date-step" id="date-step">
+        <label for="invite-date" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px;">
+          Pick a date (only Thursday, 24 December confirms)
+        </label>
+        <div class="picker-row">
+          <input type="date" id="invite-date" min="2026-12-01" max="2026-12-31" />
+          <button type="button" class="btn-confirm" id="confirm-btn" disabled>Confirm</button>
+        </div>
+        <p class="tease-msg" id="tease-msg" aria-live="polite"></p>
+        <div class="hint-line" id="hint-line"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="final-screen" aria-live="polite">
+      <div class="final-box">
+        <div class="top-emojis">💖😘</div>
+        <h2>Thank you my love</h2>
+        <p>I love you Natalia</p>
+        <button type="button" class="btn-secondary" id="replay-btn">Replay Invite</button>
+      </div>
+    </section>
+
+    <div class="footer-emojis">🥩 💖 🔥 🎉 🥂</div>
+
+    <div class="link-box">
+      🔗 Website link:
+      <a id="invite-link" href="#" target="_blank" rel="noopener noreferrer">Loading…</a>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const CORRECT = "2026-12-24";
+
+      const askScreen = document.getElementById("ask-screen");
+      const inviteScreen = document.getElementById("invite-screen");
+      const finalScreen = document.getElementById("final-screen");
+
+      const yesBtn = document.getElementById("yes-btn");
+      const noBtn = document.getElementById("no-btn");
+      const askTease = document.getElementById("ask-tease");
+
+      const openDateBtn = document.getElementById("open-date-btn");
+      const dateStep = document.getElementById("date-step");
+      const dateInput = document.getElementById("invite-date");
+      const confirmBtn = document.getElementById("confirm-btn");
+      const teaseMsg = document.getElementById("tease-msg");
+      const hintLine = document.getElementById("hint-line");
+      const displayDate = document.getElementById("display-date");
+      const cardTitle = document.getElementById("card-title");
+      const cardSubtitle = document.getElementById("card-subtitle");
+      const copyBtn = document.getElementById("copy-btn");
+      const inviteUrl = document.getElementById("invite-url");
+      const inviteLink = document.getElementById("invite-link");
+      const replayBtn = document.getElementById("replay-btn");
+
+      if (window.location.href && window.location.href !== "about:blank") {
+        inviteUrl.textContent = window.location.href;
+        inviteLink.href = window.location.href;
+        inviteLink.textContent = window.location.href;
+      }
+
+      let noCount = 0;
+      let yesScale = 1;
+      let wrongs = 0;
+      let confirmTimer = null;
+
+      const noLines = [
+        "Nice try, that button doesn't work 😂",
+        "Still no escaping—hit Yes!",
+        "I'll touch your nartjies if you keep pressing No 😏",
+        "Yes is the only way into the invite 💖"
+      ];
+
+      const wrongLines = [
+        "I'll touch your nartjies, don't pick that one 😏",
+        "Still wrong 👀 I'll touch your nartjies if you keep playing—check December!",
+        "I'll kiss you if u pick this date: Thursday, 24 December 😘",
+        "Last warning before I touch your nartjies 😭 I'll kiss you if u pick this date (24 Dec)!"
+      ];
+
+      function showScreen(target) {
+        [askScreen, inviteScreen, finalScreen].forEach(s => s.classList.remove("active"));
+        target.classList.add("active");
+      }
+
+      function dodgeNo(e) {
+        e.preventDefault();
+        noCount += 1;
+        yesScale = Math.min(1.42, yesScale + 0.08);
+        yesBtn.style.transform = `scale(${yesScale})`;
+        askTease.textContent = noLines[Math.min(noCount - 1, noLines.length - 1)];
+
+        const dx = (Math.random() > 0.5 ? 1 : -1) * (45 + Math.random() * 65);
+        const dy = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 32);
+        const shrink = Math.max(0.55, 1 - noCount * 0.08);
+        noBtn.style.transform = `translate(${dx}px, ${dy}px) scale(${shrink})`;
+      }
+
+      noBtn.addEventListener("pointerenter", dodgeNo);
+      noBtn.addEventListener("click", dodgeNo);
+
+      yesBtn.addEventListener("click", () => {
+        showScreen(inviteScreen);
+      });
+
+      openDateBtn.addEventListener("click", () => {
+        dateStep.classList.toggle("open");
+        if (dateStep.classList.contains("open")) dateInput.focus();
+      });
+
+      function setWrong(val) {
+        wrongs += 1;
+        confirmBtn.disabled = true;
+        cardTitle.textContent = "Not that one!";
+        cardSubtitle.textContent = "Confirmation blocked—only 24 December locks in.";
+        displayDate.textContent = val ? `${val} (not confirmed)` : "Thursday, 24 December (unconfirmed)";
+        teaseMsg.textContent = wrongLines[Math.min(wrongs - 1, wrongLines.length - 1)];
+
+        dateStep.animate(
+          [
+            { transform: "translateX(0)" },
+            { transform: "translateX(-6px)" },
+            { transform: "translateX(6px)" },
+            { transform: "translateX(0)" }
+          ],
+          { duration: 320 }
+        );
+
+        hintLine.innerHTML = "";
+        if (wrongs === 1) {
+          hintLine.textContent = "Hint: Christmas Eve week in December.";
+        } else if (wrongs === 2) {
+          hintLine.textContent = "Obvious hint: Thursday, 24 December.";
+        } else {
+          const span = document.createElement("span");
+          span.textContent = "Only valid option:";
+          const snap = document.createElement("button");
+          snap.type = "button";
+          snap.className = "snap-btn";
+          snap.textContent = "Thu, 24 Dec";
+          snap.onclick = () => {
+            dateInput.value = CORRECT;
+            setRight();
+          };
+          hintLine.append(span, snap);
+        }
+      }
+
+      function setRight() {
+        confirmBtn.disabled = false;
+        hintLine.innerHTML = "";
+        cardTitle.textContent = "Locked in!";
+        cardSubtitle.textContent = "Screenshot this and send it to me.";
+        displayDate.textContent = "Thursday, 24 December";
+        teaseMsg.textContent = "quick kiss u... no see u then 😘";
+      }
+
+      dateInput.addEventListener("change", () => {
+        if (!dateInput.value) {
+          confirmBtn.disabled = true;
+          return;
+        }
+        dateInput.value === CORRECT ? setRight() : setWrong(dateInput.value);
+      });
+
+      confirmBtn.addEventListener("click", () => {
+        if (dateInput.value !== CORRECT) {
+          setWrong(dateInput.value);
+          return;
+        }
+        setRight();
+        clearTimeout(confirmTimer);
+        confirmTimer = setTimeout(() => {
+          showScreen(finalScreen);
+        }, 1000);
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => (copyBtn.textContent = "Copy Invite Link"), 1600);
+        } catch {
+          copyBtn.textContent = "Screenshot the card to share";
+        }
+      });
+
+      replayBtn.addEventListener("click", () => {
+        clearTimeout(confirmTimer);
+        noCount = 0;
+        yesScale = 1;
+        wrongs = 0;
+        yesBtn.style.transform = "";
+        noBtn.style.transform = "";
+        askTease.textContent = "No skipping this part.";
+        dateInput.value = "";
+        confirmBtn.disabled = true;
+        teaseMsg.textContent = "";
+        hintLine.innerHTML = "";
+        dateStep.classList.remove("open");
+        cardTitle.textContent = "Locked in!";
+        cardSubtitle.textContent = "Screenshot this and send it to me.";
+        displayDate.textContent = "Thursday, 24 December";
+        showScreen(askScreen);
+      });
+    })();
+  </script>
+</body>
+</html>
